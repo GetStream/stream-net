@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   init_release:
-    runs-on: ubuntu-latest
+    runs-on: { group: github-public-amd64 }
     steps:
       - uses: actions/checkout@v3
         with:

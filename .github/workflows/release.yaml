@@ -13,7 +13,7 @@ permissions:
 jobs:
   Release:
     if: github.event.pull_request.merged && startsWith(github.head_ref, 'release-')
-    runs-on: ubuntu-latest
+    runs-on: { group: github-public-amd64 }
     env:
       DOTNET_CLI_TELEMETRY_OPTOUT: "true"
     steps:
