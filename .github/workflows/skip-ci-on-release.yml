@@ -17,12 +17,12 @@ permissions:
 
 jobs:
   reviewdog:
-    runs-on: ubuntu-latest
+    runs-on: { group: github-public-amd64 }
     steps:
       - run: 'echo "Not required"'
 
   basic:
     name: Run tests
-    runs-on: ubuntu-latest
+    runs-on: { group: github-public-amd64 }
     steps:
       - run: 'echo "Not required"'
