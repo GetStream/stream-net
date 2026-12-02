@@ -12,7 +12,7 @@
     <Company>Stream.io</Company>
     <Authors>GetStream.io</Authors>
     <Copyright>© $([System.DateTime]::UtcNow.ToString(yyyy)) Stream.io</Copyright>
-    <Description>Client for getstream.io. Build scalable newsfeeds and activity streams in a few hours instead of weeks.</Description>
+    <Description>Feeds v2 (legacy) client for getstream.io. For Feeds v3, use the getstream-net package.</Description>
     <RepositoryUrl>https://github.com/GetStream/stream-net</RepositoryUrl>
     <RepositoryCommit>$(GITHUB_SHA)</RepositoryCommit>
     <PackageProjectUrl>https://github.com/GetStream/stream-net</PackageProjectUrl>
