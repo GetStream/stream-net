@@ -111,7 +111,31 @@ namespace StreamNetTests
             Assert.NotNull(u.CreatedAt);
             Assert.NotNull(u.UpdatedAt);
 
-            var response = await Client.Moderation.FlagUserAsync(userId, "flagged-user", "blood");
+            var flaggedUserId = "flagged-user";
+            var flagged = await Client.Users.AddAsync(flaggedUserId, userData, true);
+
+            Assert.NotNull(flagged);
+            Assert.NotNull(flagged.CreatedAt);
+            Assert.NotNull(flagged.UpdatedAt);
+
+            // FlagUser looks this id up in the moderation user store. A moderated
+            // activity registers its actor there; Users.AddAsync does not.
+            var activity = new Activity(flaggedUserId, "test", "flag-user")
+            {
+                ForeignId = "flagged-user-" + Guid.NewGuid().ToString("N"),
+                Time = DateTime.UtcNow,
+            };
+            activity.SetData("moderation_template", "moderation_template_test_images");
+            activity.SetData("text", "pissoar");
+            var attachments = new Dictionary<string, object>
+            {
+                { "images", new[] { "image1", "image2" } },
+            };
+            activity.SetData("attachment", attachments);
+            var added = await this.UserFeed.AddActivityAsync(activity);
+            Assert.IsNotNull(added);
+
+            var response = await Client.Moderation.FlagUserAsync(userId, flaggedUserId, "blood");
             Assert.NotNull(response);
         }
 
