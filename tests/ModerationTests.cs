@@ -111,7 +111,14 @@ namespace StreamNetTests
             Assert.NotNull(u.CreatedAt);
             Assert.NotNull(u.UpdatedAt);
 
-            var response = await Client.Moderation.FlagUserAsync(userId, "flagged-user", "blood");
+            var flaggedUserId = "flagged-user";
+            var flagged = await Client.Users.AddAsync(flaggedUserId, userData, true);
+
+            Assert.NotNull(flagged);
+            Assert.NotNull(flagged.CreatedAt);
+            Assert.NotNull(flagged.UpdatedAt);
+
+            var response = await Client.Moderation.FlagUserAsync(userId, flaggedUserId, "blood");
             Assert.NotNull(response);
         }
 
