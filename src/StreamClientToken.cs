@@ -64,6 +64,10 @@ namespace Stream
 
         public string CreateUserToken(string userId, IDictionary<string, object> extraData = null)
         {
+            // A token whose user_id is null or empty is not a user token.
+            if (string.IsNullOrEmpty(userId))
+                throw new ArgumentException("User ID cannot be null or empty.", nameof(userId));
+
             var payload = new Dictionary<string, object>
             {
                 { "user_id", userId },
@@ -71,6 +75,13 @@ namespace Stream
 
             if (extraData != null)
             {
+                // The API reads claim names ignoring case, so "User_ID" is a second user id.
+                foreach (var name in extraData.Keys)
+                {
+                    if (string.Equals(name, "user_id", StringComparison.OrdinalIgnoreCase))
+                        throw new ArgumentException("Extra data must not set user_id.", nameof(extraData));
+                }
+
                 extraData.ForEach(x => payload[x.Key] = x.Value);
             }
 

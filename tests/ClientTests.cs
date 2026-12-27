@@ -133,6 +133,20 @@ namespace StreamNetTests
             Assert.False(result.ContainsKey("missing"));
         }
         
+        [Test]
+        public void TestTokenRequiresUserId()
+        {
+            Assert.Throws<ArgumentException>(() => Client.CreateUserToken(null));
+            Assert.Throws<ArgumentException>(() => Client.CreateUserToken(string.Empty));
+        }
+
+        [Test]
+        public void TestTokenRejectsSecondUserId()
+        {
+            Assert.Throws<ArgumentException>(() => Client.CreateUserToken("user", new Dictionary<string, object> { { "user_id", "other" } }));
+            Assert.Throws<ArgumentException>(() => Client.CreateUserToken("user", new Dictionary<string, object> { { "User_ID", "other" } }));
+        }
+
         private Dictionary<string, object> DecodeJwt(string token)
         {
             var segment = token.Split('.')[1];
