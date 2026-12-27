@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [7.5.4](https://github.com/GetStream/stream-net/compare/7.5.3...7.5.4) (2026-12-27)
+
+
+### Bug Fixes
+
+* refuse an empty user id when creating a user token ([#181](https://github.com/GetStream/stream-net/issues/181)) ([9d61572](https://github.com/GetStream/stream-net/commit/9d61572ecbe8ee5ab39c8967547d7f1da3534a05))
+
 ### [7.5.3](https://github.com/GetStream/stream-net/compare/7.5.2...7.5.3) (2026-12-02)
 
 ### [7.5.2](https://github.com/GetStream/stream-net/compare/7.5.1...7.5.2) (2026-01-23)
